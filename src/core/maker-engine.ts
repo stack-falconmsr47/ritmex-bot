@@ -284,6 +284,7 @@ export class MakerEngine {
         if (isUnknownOrderError(error)) {
           this.tradeLog.push("order", "撤销时发现订单已被成交/取消，忽略");
           this.pendingCancelOrders.delete(order.orderId);
+          this.openOrders = this.openOrders.filter((existing) => existing.orderId !== order.orderId);
         } else {
           this.tradeLog.push("error", `撤销订单失败: ${String(error)}`);
           this.pendingCancelOrders.delete(order.orderId);
@@ -381,6 +382,7 @@ export class MakerEngine {
         if (isUnknownOrderError(error)) {
           this.tradeLog.push("order", "订单已不存在，撤销跳过");
           this.pendingCancelOrders.delete(order.orderId);
+          this.openOrders = this.openOrders.filter((existing) => existing.orderId !== order.orderId);
         } else {
           this.tradeLog.push("error", `撤销订单失败: ${String(error)}`);
           this.pendingCancelOrders.delete(order.orderId);
